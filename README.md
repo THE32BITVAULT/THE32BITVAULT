@@ -20,4 +20,6 @@ If a revived game gave you back something you missed, consider tipping the jar:
 
 Every dollar goes into more test hardware, more hours, more dead games pulled back into the light.
 
-### 📬 Contact
+### 📬 Questions & requests
+
+Open an issue on the [games repo](https://github.com/THE32BITVAULT/games/issues) — bug reports, revival requests, or "which game should be next?" polls all welcome there.
