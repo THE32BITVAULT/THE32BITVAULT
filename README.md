@@ -1,16 +1,23 @@
-## Hi there 👋
+# The 32-Bit Vault
 
-<!--
-**THE32BITVAULT/THE32BITVAULT** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Reviving the games time left behind.**
 
-Here are some ideas to get you started:
+When iOS 11 killed 32-bit support, thousands of games went dark overnight — games people grew up with, replayed constantly, or spent late nights lost inside. The 32-Bit Vault brings them back: reverse-engineered, recompiled, and running on modern iOS and Android devices.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+Every revival is free forever. Donations don't pay for what's already here — they fund the next revival, and the one after that.
+
+---
+
+### 🎮 Downloads
+
+Free `.ipa` (iOS) and `.apk` (Android) builds are published under [Releases](https://github.com/THE32BITVAULT/games/releases).
+
+### ❤️ Support the vault
+
+If a revived game gave you back something you missed, consider tipping the jar:
+
+- [Ko-fi — one-time tips or monthly membership](https://ko-fi.com/the32bitvault)
+
+Every dollar goes into more test hardware, more hours, more dead games pulled back into the light.
+
+### 📬 Contact
