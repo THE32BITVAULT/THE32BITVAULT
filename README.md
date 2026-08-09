@@ -24,7 +24,7 @@ Every dollar goes into more test hardware, more hours, more dead games pulled ba
 
 Anyone can report one — no coding required, just a free GitHub account.
 
-**[→ Report a bug](https://github.com/THE32BITVAULT/THE32BITVAULT/issues/new?template=bug_report.yml)** — a short form asks for the game, your device, and what went wrong.
+**[→ Report a bug](https://the32bitvault.github.io/THE32BITVAULT/)** — a short form asks for the game, your device, and what went wrong.
 
 Browse [all open bugs](https://github.com/THE32BITVAULT/THE32BITVAULT/issues?q=is%3Aissue+is%3Aopen+label%3Abug) first — if yours is already listed, add a comment or a 👍 instead of filing a duplicate.
 
