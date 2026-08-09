@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Report a bug — The 32-Bit Vault</title>
+<meta name="description" content="Report a bug in a revived 32-bit game. Tell us the game, your device, and what went wrong." />
+<meta property="og:title" content="Report a bug — The 32-Bit Vault" />
+<meta property="og:description" content="Found something broken in a revived game? Tell us here." />
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --text: #1f1e1b;
+    --muted: #6b6960;
+    --faint: #94918a;
+    --line: rgba(0,0,0,.12);
+    --line-strong: rgba(0,0,0,.24);
+    --accent: #1d9e75;
+    --accent-text: #ffffff;
+    --danger: #a32d2d;
+    --tag-bug-bg: #fcebeb; --tag-bug-fg: #791f1f;
+    --tag-tri-bg: #faeeda; --tag-tri-fg: #633806;
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14140f; --card: #1e1e19; --text: #eceae3; --muted: #a3a099;
+      --faint: #7d7a73; --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.28);
+      --accent: #2bb98b; --accent-text: #06231a;
+      --danger: #f09595;
+      --tag-bug-bg: #501313; --tag-bug-fg: #f7c1c1;
+      --tag-tri-bg: #412402; --tag-tri-fg: #fac775;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  header { margin-bottom: 1.5rem; }
+  .brand { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+  h1 { font-size: 26px; font-weight: 500; margin: 0 0 .35rem; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; }
+  .card-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; flex-wrap: wrap; }
+  .card-head h2 { font-size: 17px; font-weight: 500; margin: 0; }
+  .card-head p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .tags { display: flex; gap: 6px; }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .tag.bug { background: var(--tag-bug-bg); color: var(--tag-bug-fg); }
+  .tag.tri { background: var(--tag-tri-bg); color: var(--tag-tri-fg); }
+  .note { font-size: 14px; color: var(--muted); margin: 0 0 1.5rem; }
+  .note a { color: inherit; }
+  .row { margin-bottom: 1.25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+  label.field { display: block; font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .hint { margin: 0 0 6px; font-size: 13px; color: var(--faint); }
+  .req { color: var(--danger); }
+  input[type=text], select, textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 9px 11px;
+  }
+  input[type=text], select { height: 40px; }
+  textarea { resize: vertical; line-height: 1.55; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  input.invalid, select.invalid, textarea.invalid { border-color: var(--danger); }
+  .err { color: var(--danger); font-size: 13px; margin: 5px 0 0; display: none; }
+  .err.show { display: block; }
+  .checks { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: .25rem; }
+  .checks p.t { margin: 0 0 .5rem; font-size: 14px; font-weight: 500; }
+  .checks label { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; color: var(--muted); margin-bottom: 7px; cursor: pointer; }
+  .checks input { margin-top: 4px; flex-shrink: 0; }
+  .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 1.5rem; flex-wrap: wrap; }
+  .handoff { font-size: 13px; color: var(--faint); margin: 0; }
+  button {
+    font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
+    background: var(--accent); color: var(--accent-text); border: none;
+    border-radius: var(--radius); padding: 10px 20px;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:active { transform: scale(.985); }
+  .warn { display: none; margin-top: 1rem; font-size: 14px; padding: 12px 14px; border-radius: var(--radius);
+    background: var(--tag-tri-bg); color: var(--tag-tri-fg); }
+  .warn.show { display: block; }
+  footer { margin-top: 2rem; font-size: 14px; color: var(--muted); text-align: center; }
+  footer a { color: inherit; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="brand">The 32-Bit Vault</p>
+    <h1>Report a bug</h1>
+    <p class="sub">Found something broken in a revived game? Fill this in and we'll take it from there.</p>
+  </header>
+
+  <form class="card" id="form" novalidate>
+    <div class="card-head">
+      <div>
+        <h2>Bug report</h2>
+        <p>Something in a revived game is broken, glitched, or crashing.</p>
+      </div>
+      <div class="tags"><span class="tag bug">bug</span><span class="tag tri">needs triage</span></div>
+    </div>
+
+    <p class="note">Please search <a href="https://github.com/THE32BITVAULT/THE32BITVAULT/issues?q=is%3Aissue+label%3Abug" target="_blank" rel="noopener">existing reports</a> first — if your bug is already there, add a comment instead of opening a new one.</p>
+
+    <div class="grid">
+      <div>
+        <label class="field" for="game">Game <span class="req">*</span></label>
+        <p class="hint">Include the version, if you know it.</p>
+        <input type="text" id="game" placeholder="Zombie Farm 2 — v1.0.3" />
+        <p class="err" id="err-game">Please name the game.</p>
+      </div>
+      <div>
+        <label class="field" for="platform">Platform <span class="req">*</span></label>
+        <p class="hint">Where you're playing it.</p>
+        <select id="platform">
+          <option value="iOS">iOS</option>
+          <option value="Android">Android</option>
+          <option value="Not sure">Not sure</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="field" for="device">Device and OS version <span class="req">*</span></label>
+      <p class="hint">Helps us reproduce it on the same hardware.</p>
+      <input type="text" id="device" placeholder="iPhone 15 Pro, iOS 18.2" />
+      <p class="err" id="err-device">Please tell us your device and OS version.</p>
+    </div>
+
+    <div class="row">
+      <label class="field" for="what">What happened? <span class="req">*</span></label>
+      <p class="hint">What went wrong, and what did you expect instead?</p>
+      <textarea id="what" rows="3" placeholder="Tapping 'Harvest' on a ready crop freezes the game for a few seconds, then it closes."></textarea>
+      <p class="err" id="err-what">Please describe what went wrong.</p>
+    </div>
+
+    <div class="row">
+      <label class="field" for="steps">Steps to reproduce <span class="req">*</span></label>
+      <p class="hint">Walk through it step by step. Even a rough sequence helps a lot.</p>
+      <textarea id="steps" rows="4" placeholder="1. Start a new farm&#10;2. Plant anything and wait for it to finish&#10;3. Tap the crop&#10;4. Game freezes"></textarea>
+      <p class="err" id="err-steps">Please list the steps you took.</p>
+    </div>
+
+    <div class="row">
+      <label class="field" for="frequency">How often does it happen? <span class="req">*</span></label>
+      <select id="frequency">
+        <option value="Every time">Every time</option>
+        <option value="Most of the time">Most of the time</option>
+        <option value="Occasionally">Occasionally</option>
+        <option value="Happened once">Happened once</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label class="field" for="extra">Anything else?</label>
+      <p class="hint">Crash logs, save-file weirdness, whether it worked in an earlier version.</p>
+      <textarea id="extra" rows="2" placeholder="Optional"></textarea>
+    </div>
+
+    <div class="checks">
+      <p class="t">Before submitting</p>
+      <label><input type="checkbox" id="c1" /> I searched existing issues and this doesn't look like a duplicate.</label>
+      <label><input type="checkbox" id="c2" /> I'm using an official build from the Vault's Releases page.</label>
+      <p class="err" id="err-checks">Please confirm both before continuing.</p>
+    </div>
+
+    <div class="warn" id="warn"></div>
+
+    <div class="actions">
+      <p class="handoff">Opens GitHub with everything filled in — screenshots get attached there.</p>
+      <button type="submit">Continue to GitHub</button>
+    </div>
+  </form>
+
+  <footer>
+    <p><a href="https://github.com/THE32BITVAULT/THE32BITVAULT/issues/new?template=revival_request.yml" target="_blank" rel="noopener">Request a revival</a> &nbsp;·&nbsp; <a href="https://github.com/THE32BITVAULT/THE32BITVAULT/discussions" target="_blank" rel="noopener">Ask a question</a> &nbsp;·&nbsp; <a href="https://ko-fi.com/the32bitvault" target="_blank" rel="noopener">Support the vault</a></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var REPO = 'https://github.com/THE32BITVAULT/THE32BITVAULT/issues/new';
+  var form = document.getElementById('form');
+  var warn = document.getElementById('warn');
+
+  var required = [
+    { id: 'game',   err: 'err-game' },
+    { id: 'device', err: 'err-device' },
+    { id: 'what',   err: 'err-what' },
+    { id: 'steps',  err: 'err-steps' }
+  ];
+
+  function val(id) { return document.getElementById(id).value.trim(); }
+
+  function clearError(el, errEl) {
+    el.classList.remove('invalid');
+    errEl.classList.remove('show');
+  }
+
+  required.forEach(function (f) {
+    var el = document.getElementById(f.id);
+    var errEl = document.getElementById(f.err);
+    el.addEventListener('input', function () { clearError(el, errEl); });
+  });
+
+  ['c1', 'c2'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', function () {
+      if (document.getElementById('c1').checked && document.getElementById('c2').checked) {
+        document.getElementById('err-checks').classList.remove('show');
+      }
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    warn.classList.remove('show');
+
+    var ok = true;
+    var first = null;
+
+    required.forEach(function (f) {
+      var el = document.getElementById(f.id);
+      var errEl = document.getElementById(f.err);
+      if (!el.value.trim()) {
+        el.classList.add('invalid');
+        errEl.classList.add('show');
+        ok = false;
+        if (!first) first = el;
+      } else {
+        clearError(el, errEl);
+      }
+    });
+
+    var checksOk = document.getElementById('c1').checked && document.getElementById('c2').checked;
+    if (!checksOk) {
+      document.getElementById('err-checks').classList.add('show');
+      ok = false;
+      if (!first) first = document.getElementById('c1');
+    }
+
+    if (!ok) {
+      if (first) { first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      return;
+    }
+
+    var params = new URLSearchParams();
+    params.set('template', 'bug_report.yml');
+    params.set('title', '[Bug] ' + val('game') + ' — ' + val('what').split('\n')[0].slice(0, 60));
+    params.set('game', val('game'));
+    params.set('platform', val('platform'));
+    params.set('device', val('device'));
+    params.set('what-happened', val('what'));
+    params.set('steps', val('steps'));
+    params.set('frequency', val('frequency'));
+    if (val('extra')) params.set('extra', val('extra'));
+
+    var url = REPO + '?' + params.toString().replace(/\+/g, '%20');
+
+    if (url.length > 7500) {
+      warn.textContent = 'That report is a little too long to carry over automatically. Please shorten "Steps to reproduce" or "Anything else", then try again.';
+      warn.classList.add('show');
+      warn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>

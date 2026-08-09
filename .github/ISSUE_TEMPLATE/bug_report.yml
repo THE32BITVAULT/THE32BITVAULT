@@ -88,6 +88,4 @@ body:
       label: Before submitting
       options:
         - label: I searched existing issues and this doesn't look like a duplicate.
-          required: true
         - label: I'm using an official build from the Vault's Releases page.
-          required: true
