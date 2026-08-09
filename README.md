@@ -20,6 +20,15 @@ If a revived game gave you back something you missed, consider tipping the jar:
 
 Every dollar goes into more test hardware, more hours, more dead games pulled back into the light.
 
-### 📬 Questions & requests
+### 🐞 Found a bug?
 
-Open an issue on the [games repo](https://github.com/THE32BITVAULT/games/issues) — bug reports, revival requests, or "which game should be next?" polls all welcome there.
+Anyone can report one — no coding required, just a free GitHub account.
+
+**[→ Report a bug](https://github.com/THE32BITVAULT/THE32BITVAULT/issues/new?template=bug_report.yml)** — a short form asks for the game, your device, and what went wrong.
+
+Browse [all open bugs](https://github.com/THE32BITVAULT/THE32BITVAULT/issues?q=is%3Aissue+is%3Aopen+label%3Abug) first — if yours is already listed, add a comment or a 👍 instead of filing a duplicate.
+
+### 📬 Requests & questions
+
+- **[Request a revival](https://github.com/THE32BITVAULT/THE32BITVAULT/issues/new?template=revival_request.yml)** — name a dead game you want back.
+- **[Ask anything else](https://github.com/THE32BITVAULT/THE32BITVAULT/discussions)** — setup help, "which game is next?", general chatter.

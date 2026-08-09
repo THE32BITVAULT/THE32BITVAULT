@@ -1,0 +1,50 @@
+name: 🕹️ Revival request
+description: Ask for a dead 32-bit game to be brought back.
+title: "[Revival] "
+labels: ["revival request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests aren't promises — but they do shape what gets worked on next. Popular requests rise to the top, so upvote (👍) existing ones rather than opening duplicates.
+
+  - type: input
+    id: title
+    attributes:
+      label: Game title
+      placeholder: "Tree World"
+    validations:
+      required: true
+
+  - type: input
+    id: developer
+    attributes:
+      label: Original developer or publisher
+      placeholder: "PlayForge"
+
+  - type: dropdown
+    id: online
+    attributes:
+      label: Did it need an internet connection to play?
+      description: Games built around dead servers are much harder to revive.
+      options:
+        - Fully offline
+        - Online features, but playable offline
+        - Online only
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this one?
+      description: What made it worth playing? This genuinely helps with prioritizing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: App Store archive pages, wikis, gameplay videos — anything that documents the game.

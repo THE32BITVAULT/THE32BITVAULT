@@ -1,0 +1,93 @@
+name: 🐞 Bug report
+description: Something in a revived game is broken, glitched, or crashing.
+title: "[Bug] "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping test the vault. Please search [existing issues](https://github.com/THE32BITVAULT/THE32BITVAULT/issues?q=is%3Aissue) first — if your bug is already there, add a comment instead of opening a new one.
+
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Which revived game? Include the version from the release you downloaded, if you know it.
+      placeholder: "Zombie Farm 2 — v1.0.3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - iOS
+        - Android
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS version
+      placeholder: "iPhone 15 Pro, iOS 18.2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead?
+      placeholder: "Tapping 'Harvest' on a ready crop freezes the game for a few seconds, then it closes."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Walk through it step by step. Even a rough sequence helps a lot.
+      placeholder: |
+        1. Start a new farm
+        2. Plant anything and wait for it to finish
+        3. Tap the crop
+        4. Game freezes
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Most of the time
+        - Occasionally
+        - Happened once
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
+      description: Drag images or clips right into this box. Visual glitches are much easier to fix when we can see them.
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Crash logs, save-file weirdness, whether it worked in an earlier version — anything you think matters.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this doesn't look like a duplicate.
+          required: true
+        - label: I'm using an official build from the Vault's Releases page.
+          required: true
