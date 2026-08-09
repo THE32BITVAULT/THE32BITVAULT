@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Question or general discussion
+    url: https://github.com/THE32BITVAULT/THE32BITVAULT/discussions
+    about: Not a bug? Ask here — setup help, "will game X ever happen?", and everything else.
+  - name: 📥 Downloads
+    url: https://github.com/THE32BITVAULT/THE32BITVAULT/releases
+    about: Grab the latest .ipa and .apk builds.
+  - name: ❤️ Support the vault
+    url: https://ko-fi.com/the32bitvault
+    about: Tips fund the next revival.
