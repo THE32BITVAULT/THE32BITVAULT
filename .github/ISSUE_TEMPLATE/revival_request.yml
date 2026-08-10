@@ -9,7 +9,7 @@ body:
         Requests aren't promises — but they do shape what gets worked on next. Popular requests rise to the top, so upvote (👍) existing ones rather than opening duplicates.
 
   - type: input
-    id: title
+    id: game-title
     attributes:
       label: Game title
       placeholder: "Tree World"
